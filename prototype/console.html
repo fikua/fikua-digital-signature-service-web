@@ -816,7 +816,7 @@ var R={index:rHome,usuaris:rUsers,'usuaris/nou':rNew,usuari:rUser,credencials:rC
 function route(){if(location.hash&&location.hash.indexOf('#/')!==0)return;var key=location.hash.replace('#/','')||'index',m=/^(usuari|credencial|certificat)\/(.+)$/.exec(key),id=null;if(m){key=m[1];id=decodeURIComponent(m[2])}
  var vs=document.querySelectorAll('[data-view]'),ok=[].some.call(vs,function(v){return v.dataset.view===key});if(!ok)key='index';vs.forEach(function(v){v.hidden=v.dataset.view!==key});
  var nav={usuari:'usuaris',credencial:'credencials',certificat:'certificats',secrets:'usuaris'}[key]||key.split('/')[0];document.querySelectorAll('[data-nav]').forEach(function(a){if(a.dataset.nav===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(R[key])R[key](id);window.scrollTo(0,0)}
+ if(Object.prototype.hasOwnProperty.call(R,key))R[key](id);window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
 </script>
 </body>
