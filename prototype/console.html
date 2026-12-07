@@ -812,11 +812,11 @@ $('#nu-form').onsubmit=function(e){e.preventDefault();var c=$('#nu-client').valu
  secrets({eyebrow:'Alta feta',title:id+' creat',lede:'Aquests quatre valors són tot el que necessita l\'aplicació. Podrà signar quan la credencial tingui certificat.',next:'#/credencial/'+id+'-001',rows:[['client_id',id,'Qui demana el token.'],['client_secret',rnd(48),'Generat i desat per Keycloak.'],['credentialId',id+'-001','Amb quina credencial es vol signar.'],['Contrasenya de la credencial',rnd(48),'Autoritza cada firma. El DSS només en desa el hash.']]})};
 
 /* Hash router: '#/<view>' shows [data-view]; '#/usuari/<id>', '#/credencial/<id>' and '#/certificat/<id>' carry an id. */
-var R={index:rHome,usuaris:rUsers,'usuaris/nou':rNew,usuari:rUser,credencials:rCreds,credencial:rCred,certificats:rCerts,certificat:rCert,activitat:rLog,secrets:rSecrets};
+function render(key,id){switch(key){case'index':return rHome(id);case'usuaris':return rUsers(id);case'usuaris/nou':return rNew(id);case'usuari':return rUser(id);case'credencials':return rCreds(id);case'credencial':return rCred(id);case'certificats':return rCerts(id);case'certificat':return rCert(id);case'activitat':return rLog(id);case'secrets':return rSecrets(id)}}
 function route(){if(location.hash&&location.hash.indexOf('#/')!==0)return;var key=location.hash.replace('#/','')||'index',m=/^(usuari|credencial|certificat)\/(.+)$/.exec(key),id=null;if(m){key=m[1];id=decodeURIComponent(m[2])}
  var vs=document.querySelectorAll('[data-view]'),ok=[].some.call(vs,function(v){return v.dataset.view===key});if(!ok)key='index';vs.forEach(function(v){v.hidden=v.dataset.view!==key});
  var nav={usuari:'usuaris',credencial:'credencials',certificat:'certificats',secrets:'usuaris'}[key]||key.split('/')[0];document.querySelectorAll('[data-nav]').forEach(function(a){if(a.dataset.nav===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(R[key])R[key](id);window.scrollTo(0,0)}
+ render(key,id);window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
 </script>
 </body>
