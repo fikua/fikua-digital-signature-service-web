@@ -35,7 +35,9 @@ jobs:
     uses: fikua/fikua-ci-workflows/.github/workflows/gitleaks.yml@617baa88c2f37b53b84a9024f72298da1caa35cf  # v1.3.0
 
   sonar:
-    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    # Dependabot runs get no Actions secrets (SONAR_TOKEN); its pull requests
+    # are built and tested, and Sonar analyses main once they are merged.
+    if: (github.event_name == 'push' || github.event_name == 'pull_request') && github.actor != 'dependabot[bot]'
     permissions:
       contents: read
       pull-requests: read
