@@ -31,6 +31,7 @@ test('credState', () => {
 test('proposeClientId and validClientId', () => {
   assert.equal(proposeClientId('Cooperativa Vallès', 'dev'), 'cooperativa-valles-dev')
   assert.equal(proposeClientId('  Àltia & Co. ', 'pro'), 'altia-co-pro')
+  assert.equal(proposeClientId('Sandbox EU Scheme Operator', 'ohvea'), 'sandbox-eu-scheme-operator-ohvea')
   assert.equal(proposeClientId('', 'dev'), '')
   const long = proposeClientId('a'.repeat(60), 'local')
   assert.equal(long.length, 41)
