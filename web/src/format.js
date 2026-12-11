@@ -21,6 +21,7 @@ export const ENVIRONMENTS = [
   { value: 'dev', label: 'DEV' },
   { value: 'stg', label: 'STG' },
   { value: 'pro', label: 'PRO' },
+  { value: 'ohvea', label: 'OHVEA' },
   { value: 'local', label: 'Local' },
 ]
 
