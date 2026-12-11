@@ -1,6 +1,6 @@
 # Fikua Sign · administration portal
 
-Portal to manage the users, credentials and certificates of [Fikua Sign](https://github.com/fikua/fikua-digital-signature-service) (fikua-digital-signature-service#11), for Fikua's team. `prototype/` keeps the navigable mockup it started from.
+Portal to manage the users, credentials and certificates of [Fikua Sign](https://github.com/fikua/fikua-sign-service) (fikua-sign-service#11), for Fikua's team. `prototype/` keeps the navigable mockup it started from.
 
 ## How it works
 
